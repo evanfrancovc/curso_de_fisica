@@ -1,11 +1,13 @@
-// Las 8 lecciones, en el orden recomendado. El dibujo está en dibujos/<id>.svg.
-// base: "oficial" (tema que aparece en los textos del Ministerio) o "propuesta" (lo agregamos nosotros). Ver README.md.
+// Las 16 lecciones, en el orden recomendado y juntas por grupo. El dibujo está en dibujos/<id>.svg.
+// "de" dice de qué país sale el tema y se muestra en la lección. Las fuentes están en README.md.
 const LECCIONES=[
-{id:"medir",icono:"📏",t:"Qué es la física y cómo medimos",base:"oficial",
+{id:"medir",icono:"📏",t:"Qué es la física y cómo medimos",grupo:"Medir",
+ de:"Bolivia: está en el plan oficial de 1.º de secundaria, dentro de Ciencias Naturales.",
  idea:"La física estudia cómo funciona el mundo. Para estudiarlo, primero hay que medirlo.",
  alt:"Una regla mide un lápiz que va desde la marca de 2 cm hasta la de 9 cm. El lápiz mide 7 cm.",
  partes:[
   ["¿Qué estudia la física?",["¿Por qué se cae una pelota? ¿Por qué se calienta una olla? ¿Cómo se prende un foco? La física busca respuestas a preguntas como esas: estudia el movimiento, las fuerzas, la energía, el calor, la luz y la electricidad.","En física no basta con opinar: se observa, se mide y se comprueba. Si otra persona repite la medición con cuidado, debe obtener casi lo mismo."]],
+  ["Las ramas de la física",["La física es tan grande que se divide en ramas. Mecánica: el movimiento y las fuerzas. Termodinámica: el calor y la temperatura. Ondas y acústica: las vibraciones y el sonido. Óptica: la luz. Electromagnetismo: la electricidad y los imanes. Física moderna: lo muy pequeño, como los átomos, y lo muy rápido.","En este curso verás un poco de casi todas."]],
   ["Magnitud y unidad",["Una magnitud es algo que se puede medir: la longitud (qué tan largo es), la masa (cuánta materia tiene), el tiempo o la temperatura. La alegría o la belleza no son magnitudes físicas, porque no hay un aparato que las mida con una unidad.","Medir es comparar con una unidad. Si una mesa mide 2 metros, significa que en ella caben 2 veces un metro. Por eso toda medida tiene dos partes: un número y una unidad. Decir \"mide 2\" no alcanza: ¿2 metros o 2 centímetros?"]],
   ["Las mismas unidades para todos",["Antes la gente medía con palmos y pasos, pero no todos tenemos la mano igual. Por eso los países acordaron el Sistema Internacional de Unidades (SI).","El SI tiene 7 magnitudes fundamentales o de base. Las tres que más usarás son: longitud en metros (m), masa en kilogramos (kg) y tiempo en segundos (s). Las otras son temperatura (kelvin, K), corriente eléctrica (amperio, A), cantidad de sustancia (mol) e intensidad luminosa (candela, cd).","Las magnitudes derivadas se forman combinando las de base. Por ejemplo, la velocidad combina longitud y tiempo: metros por segundo (m/s)."]],
   ["Medir bien",["Pon el ojo justo frente a la marca, revisa desde qué número empieza el objeto y repite la medida. Si salen valores un poco distintos, calcula el promedio: súmalos y divide entre cuántos son."]]],
@@ -13,7 +15,8 @@ const LECCIONES=[
  palabras:[["Magnitud","algo que se puede medir."],["Unidad","la medida que usamos para comparar, como el metro."],["SI","Sistema Internacional de Unidades."],["Promedio","la suma de los valores dividida entre cuántos son."]],
  casa:"Mide el largo de tu mesa con palmos y pide a otra persona que haga lo mismo. Luego mídanlo con una regla o cinta métrica. ¿En cuál caso se parecen más los resultados?"},
 
-{id:"unidades",icono:"🔁",t:"Cambiar de unidades",base:"oficial",
+{id:"unidades",icono:"🔁",t:"Cambiar de unidades",grupo:"Medir",
+ de:"Bolivia: los prefijos están en el plan de 1.º de secundaria, y la conversión de unidades, en el de 3.º.",
  idea:"1 kilómetro y 1000 metros son la misma distancia, escrita de dos maneras.",
  alt:"Escalera de unidades: de kilómetro a metro se multiplica por 1000, de metro a centímetro por 100 y de centímetro a milímetro por 10.",
  partes:[
@@ -26,7 +29,8 @@ const LECCIONES=[
  palabras:[["Prefijo","partecita delante de la unidad que la multiplica o la divide."],["Kilo (k)","mil veces."],["Centi (c)","una centésima parte."],["Mili (m)","una milésima parte."]],
  casa:"Busca tres envases en la cocina y anota lo que contienen, en gramos o en mililitros. Escribe cada cantidad también en kilogramos o en litros."},
 
-{id:"cifras",icono:"🎯",t:"Cifras significativas y redondeo",base:"oficial",
+{id:"cifras",icono:"🎯",t:"Cifras significativas y redondeo",grupo:"Medir",
+ de:"Bolivia: está en el plan oficial de 1.º de secundaria, dentro de Ciencias Naturales.",
  idea:"Las cifras de una medida cuentan qué tan fina fue la medición.",
  alt:"En el número 0,0450 los dos primeros ceros no cuentan. Las cifras 4, 5 y el último 0 sí son significativas: son 3.",
  partes:[
@@ -38,7 +42,22 @@ const LECCIONES=[
  palabras:[["Cifra","cada uno de los números del 0 al 9 que forman otro número."],["Cifra significativa","cifra que da información real de la medida."],["Redondear","escribir un número parecido con menos cifras."]],
  casa:"Mide el largo de un cuaderno con una regla. Escribe solo las cifras que de verdad puedes ver. Compara con otra persona: ¿en qué cifra se diferencian?"},
 
-{id:"movimiento",icono:"🚌",t:"Movimiento y velocidad",base:"propuesta",
+{id:"notacion",icono:"🌌",t:"Números muy grandes y muy pequeños",grupo:"Medir",
+ de:"Bolivia: la notación científica está en el plan de Física de 3.º de secundaria, y los prefijos, en 1.º.",
+ idea:"La notación científica escribe números enormes o diminutos con pocas cifras, usando potencias de 10.",
+ alt:"El número 384 000 000 se escribe 3,84 por 10 a la 8, porque la coma se mueve 8 lugares hacia la izquierda.",
+ partes:[
+  ["El problema de los ceros",["La Luna está a unos 384 000 000 metros de la Tierra. Una bacteria puede medir 0,000001 metros. Con tantos ceros es fácil equivocarse al copiar."]],
+  ["¿Qué es una potencia de 10?",["Es multiplicar 10 por sí mismo varias veces. 10² = 10 × 10 = 100. 10³ = 1000. El número pequeño de arriba se llama exponente y dice cuántos ceros lleva el 1.","Si el exponente es negativo, el número es pequeño: 10⁻¹ = 0,1; 10⁻² = 0,01; 10⁻³ = 0,001."]],
+  ["Cómo escribirlo",["Mueve la coma hasta que quede una sola cifra delante, y que no sea cero. Cuenta los lugares que se movió: ese es el exponente.","Si el número era grande, el exponente es positivo: 45 000 = 4,5 × 10⁴. Si era menor que 1, es negativo: 0,003 = 3 × 10⁻³."]],
+  ["Para volver al número normal",["Con exponente positivo, mueve la coma a la derecha y completa con ceros: 2,5 × 10³ = 2500. Con exponente negativo, muévela a la izquierda: 6 × 10⁻² = 0,06."]],
+  ["Comparar tamaños",["Mira primero el exponente: 2 × 10⁶ es mayor que 9 × 10⁵. Si los exponentes son iguales, compara el número de delante. Cada paso del exponente es 10 veces más."]]],
+ ejemplo:["Escribe 384 000 000 m en notación científica.",["Pongo la coma después de la primera cifra: 3,84.","La coma se movió 8 lugares.","Resultado: 3,84 × 10⁸ m."]],
+ palabras:[["Potencia de 10","10 multiplicado por sí mismo varias veces."],["Exponente","número pequeño de arriba, que dice cuántas veces."],["Notación científica","una cifra, la coma y una potencia de 10."]],
+ casa:"Busca tres números muy grandes en un libro o una noticia, como la población de Bolivia o la distancia al Sol. Escríbelos en notación científica."},
+
+{id:"movimiento",icono:"🚌",t:"Movimiento y velocidad",grupo:"Movimiento y fuerzas",
+ de:"España: el movimiento y la velocidad están en su plan para 12 a 16 años.",
  idea:"La velocidad dice cuánta distancia se recorre en cada unidad de tiempo.",
  alt:"Un auto avanza 10 metros en cada segundo: está en 0 m, 10 m, 20 m y 30 m a los 0, 1, 2 y 3 segundos.",
  partes:[
@@ -51,7 +70,22 @@ const LECCIONES=[
  palabras:[["Referencia","lo que usamos para saber si algo se mueve."],["Trayectoria","el camino que sigue un objeto."],["Rapidez","distancia recorrida dividida entre el tiempo."],["Aceleración","cambio de la velocidad."]],
  casa:"En un lugar sin tráfico, mide 10 pasos largos con una cinta métrica. Pide a alguien que tome el tiempo mientras caminas esa distancia. Divide los metros entre los segundos: esa es tu rapidez."},
 
-{id:"fuerzas",icono:"💪",t:"Fuerzas, masa y peso",base:"propuesta",
+{id:"graficas",icono:"📈",t:"Gráficas y aceleración",grupo:"Movimiento y fuerzas",
+ de:"España: gráficas del movimiento y aceleración, en Física y Química de la ESO (12 a 16 años).",
+ idea:"Una gráfica cuenta un viaje con un dibujo: la inclinación de la línea dice qué tan rápido fue.",
+ alt:"Gráfica de distancia y tiempo. La línea sube de 0 a 40 metros en 4 segundos, sigue plana hasta los 7 segundos y vuelve a subir.",
+ partes:[
+  ["Leer una gráfica de distancia y tiempo",["El eje horizontal muestra el tiempo y el vertical, la distancia al punto de salida. Cada punto responde: ¿dónde estaba en ese momento?","Línea que sube recta: avanza siempre a la misma velocidad. Línea más empinada: va más rápido. Línea plana: está quieto, porque pasa el tiempo y la distancia no cambia. Línea que baja: está volviendo."]],
+  ["Sacar la velocidad de la gráfica",["Elige dos puntos de la línea recta. Divide lo que cambió la distancia entre lo que cambió el tiempo. En el dibujo: 40 m ÷ 4 s = 10 m/s."]],
+  ["La aceleración",["La aceleración dice cuánto cambia la velocidad en cada segundo: a = (velocidad final − velocidad inicial) ÷ tiempo.","Se mide en m/s². Una aceleración de 3 m/s² significa que en cada segundo la velocidad aumenta 3 m/s. Si el resultado es negativo, el objeto está frenando."]],
+  ["La gráfica de velocidad y tiempo",["Aquí el eje vertical muestra la velocidad. ¡Cuidado! Una línea plana ya no significa quieto: significa velocidad constante. Una línea que sube significa que acelera."]],
+  ["Caer también es acelerar",["Cerca del suelo, si no hubiera aire, todo caería con la misma aceleración: unos 9,8 m/s². Aquí usamos 10. Al segundo de caer va a 10 m/s; a los dos segundos, a 20 m/s.","Una pluma cae lento por culpa del aire, no porque sea liviana. En la Luna, donde no hay aire, un astronauta soltó un martillo y una pluma, y llegaron juntos al suelo."]]],
+ ejemplo:["Una bicicleta pasa de 2 m/s a 8 m/s en 3 s. ¿Cuál es su aceleración?",["La velocidad cambió 8 − 2 = 6 m/s.","Divido entre el tiempo: 6 ÷ 3 = 2.","Su aceleración es 2 m/s²: cada segundo va 2 m/s más rápido."]],
+ palabras:[["Eje","cada una de las dos líneas con números de una gráfica."],["Aceleración","cambio de la velocidad en cada segundo."],["Caída libre","caer solo por la gravedad, sin que el aire frene."]],
+ casa:"Suelta al mismo tiempo, desde la misma altura, una hoja abierta y otra igual hecha bolita. Tienen la misma masa. ¿Cuál llega primero? ¿Qué te dice eso del aire?"},
+
+{id:"fuerzas",icono:"💪",t:"Fuerzas, masa y peso",grupo:"Movimiento y fuerzas",
+ de:"España: las fuerzas y sus efectos están en su plan para 12 a 16 años.",
  idea:"Una fuerza es un empujón o un jalón. Puede cambiar el movimiento o la forma de las cosas.",
  alt:"A una caja la jalan con 30 newtons hacia la derecha y con 10 newtons hacia la izquierda. La fuerza total es de 20 newtons a la derecha.",
  partes:[
@@ -64,7 +98,49 @@ const LECCIONES=[
  palabras:[["Fuerza","empujón o jalón; se mide en newtons (N)."],["Fuerza neta","el resultado de juntar todas las fuerzas."],["Masa","cantidad de materia; se mide en kg."],["Peso","fuerza de la gravedad sobre una masa; se mide en N."],["Fricción","fuerza que se opone al deslizamiento."]],
  casa:"Empuja suavemente un libro sobre una mesa lisa y después sobre una toalla, tratando de hacer la misma fuerza. ¿Dónde llega más lejos? ¿Qué te dice eso de la fricción?"},
 
-{id:"energia",icono:"⚡",t:"Energía y sus cambios",base:"oficial",
+{id:"newton",icono:"🍎",t:"Las leyes de Newton y la gravedad",grupo:"Movimiento y fuerzas",
+ de:"España y Argentina: las leyes de Newton y la gravitación están en sus planes para 12 a 16 años.",
+ idea:"Tres reglas explican casi todos los movimientos que ves cada día.",
+ alt:"Una persona en patines empuja una pared hacia la derecha y la pared la empuja a ella hacia la izquierda, con la misma fuerza.",
+ partes:[
+  ["Primera ley: la inercia",["Si la fuerza neta es cero, lo quieto sigue quieto y lo que se mueve sigue recto y a la misma velocidad. A esa \"costumbre\" de seguir igual se le llama inercia.","Cuando un bus frena de golpe, tu cuerpo sigue hacia adelante. Nadie te empujó: ibas en movimiento y tiendes a seguir. Por eso existe el cinturón de seguridad."]],
+  ["Segunda ley: fuerza, masa y aceleración",["Fuerza neta = masa × aceleración. Si buscas la aceleración: a = fuerza neta ÷ masa.","Con el doble de fuerza, el doble de aceleración. Con el doble de masa, la mitad. Recuerda restar antes la fricción, si la hay."]],
+  ["Tercera ley: acción y reacción",["Si empujas algo, ese algo te empuja a ti con la misma fuerza y en sentido contrario. Al nadar empujas el agua hacia atrás y el agua te empuja hacia adelante. Un cohete lanza gas hacia abajo y el gas lo empuja hacia arriba.","Las dos fuerzas no se anulan, porque actúan sobre cuerpos distintos: una sobre el agua y otra sobre ti."]],
+  ["La gravedad llega muy lejos",["Todos los cuerpos con masa se atraen. Con más masa, más atracción; con más distancia, menos. Entre dos personas es tan débil que no se nota, pero la Tierra tiene muchísima masa.","La misma gravedad que hace caer una manzana mantiene a la Luna dando vueltas. La Luna \"cae\" todo el tiempo, pero avanza tan rápido de lado que nunca llega al suelo."]]],
+ ejemplo:["Empujas una caja de 5 kg con 30 N. La fricción es de 10 N. ¿Cuál es su aceleración?",["Fuerza neta: 30 − 10 = 20 N.","a = fuerza neta ÷ masa = 20 ÷ 5 = 4.","Acelera a 4 m/s²."]],
+ palabras:[["Inercia","tendencia a seguir quieto o a seguir moviéndose igual."],["Reacción","la fuerza que te devuelve lo que empujas."],["Órbita","camino de un cuerpo que gira alrededor de otro."]],
+ casa:"Pon una moneda sobre una cartulina, y la cartulina sobre un vaso de plástico. Da un golpe rápido de lado a la cartulina. ¿Dónde cae la moneda? Explícalo con la inercia."},
+
+{id:"maquinas",icono:"⚖️",t:"Máquinas simples y resortes",grupo:"Movimiento y fuerzas",
+ de:"España: la ley de Hooke (resortes) está en su plan para 12 a 16 años. Las máquinas simples son propuesta nuestra.",
+ idea:"Una máquina simple no regala energía: cambia una fuerza grande por una pequeña aplicada en más distancia.",
+ alt:"Una palanca en equilibrio: una caja de 60 newtons a 1 metro del apoyo se equilibra con una fuerza de 20 newtons a 3 metros.",
+ partes:[
+  ["¿Para qué sirve una máquina simple?",["Un destapador, una rampa o una carretilla ayudan a hacer algo con menos fuerza. A cambio, hay que mover más distancia. El trabajo (fuerza × distancia) no disminuye."]],
+  ["La palanca",["Es una barra que gira sobre un punto de apoyo. Está en equilibrio cuando fuerza × distancia al apoyo da lo mismo en los dos lados.","Por eso en un sube y baja un niño liviano puede equilibrar a uno pesado: se sienta más lejos del centro. Las tijeras, el destapador y la carretilla son palancas."]],
+  ["La rampa",["Subir una caja por una rampa pide menos fuerza que levantarla de golpe, pero el camino es más largo. Los caminos con curvas en la montaña usan la misma idea. Un tornillo es una rampa enrollada."]],
+  ["La polea",["Una polea fija, como la de un pozo, no reduce la fuerza: te deja jalar hacia abajo, que es más cómodo. Una polea móvil, que sube con la carga, reparte el peso entre dos tramos de cuerda. Entonces haces la mitad de la fuerza, pero jalas el doble de cuerda."]],
+  ["Los resortes",["Si cuelgas algo de un resorte, se estira. Con el doble de fuerza se estira el doble. Es la ley de Hooke, y así funcionan algunas balanzas y el dinamómetro, que es el aparato para medir fuerzas.","Si lo estiras demasiado, se deforma para siempre y la regla deja de funcionar."]]],
+ ejemplo:["Una caja de 60 N está a 1 m del apoyo de una palanca. ¿Qué fuerza la equilibra a 3 m?",["Lado de la caja: 60 × 1 = 60.","Del otro lado debe dar lo mismo: fuerza × 3 = 60.","60 ÷ 3 = 20 N."]],
+ palabras:[["Punto de apoyo","lugar donde gira la palanca."],["Polea","rueda con un canal por donde pasa una cuerda."],["Dinamómetro","aparato con un resorte que mide fuerzas."]],
+ casa:"Pon una regla sobre un lápiz, como un sube y baja. Coloca 2 monedas iguales a un lado y 1 al otro. Mueve la moneda sola hasta que se equilibre. ¿A qué distancia quedó?"},
+
+{id:"presion",icono:"🎈",t:"Presión y flotación",grupo:"Movimiento y fuerzas",
+ de:"España: la presión en líquidos y gases está en su plan de 4.º de la ESO (15 a 16 años). Aquí va una versión sencilla.",
+ idea:"La presión dice qué tan concentrada está una fuerza.",
+ alt:"Un barquito flota: el peso tira hacia abajo y el empuje del agua hacia arriba, con la misma fuerza.",
+ partes:[
+  ["La misma fuerza, distinto efecto",["Aprieta un lápiz sin punta y luego uno con punta contra un cartón. Con la misma fuerza, la punta marca más, porque la fuerza cae en un área muy pequeña.","Presión = fuerza ÷ área. Se mide en pascales (Pa): 1 Pa es 1 newton repartido en 1 metro cuadrado."]],
+  ["Más presión o menos presión",["Un cuchillo afilado corta mejor porque su borde tiene poca área. Las correas anchas de una mochila lastiman menos porque reparten el peso. Las raquetas para la nieve evitan que te hundas."]],
+  ["La presión del agua",["El agua pesa. Mientras más hondo estás, más agua hay encima y más presión sientes en los oídos. Esa presión empuja en todas las direcciones, no solo hacia abajo."]],
+  ["La presión del aire",["El aire también pesa. En las ciudades altas hay menos aire encima: en La Paz la presión es cerca de dos tercios de la que hay al nivel del mar. Por eso una bolsa cerrada de papas fritas se infla al subir al altiplano."]],
+  ["¿Por qué flotan las cosas?",["El agua empuja hacia arriba todo lo que se mete en ella. Esa fuerza se llama empuje y es igual al peso del agua que el objeto desplaza, o sea, que hace a un lado. Es el principio de Arquímedes.","Si el empuje puede igualar al peso, el objeto flota. Un barco de metal flota porque es hueco y desplaza mucha agua; una bolita del mismo metal desplaza poca y se hunde. En agua salada se flota mejor, porque el mismo volumen de agua pesa más."]]],
+ ejemplo:["Una caja de 200 N se apoya sobre un área de 2 m². ¿Qué presión hace?",["Presión = fuerza ÷ área.","200 ÷ 2 = 100.","Hace 100 Pa: 100 N en cada metro cuadrado."]],
+ palabras:[["Presión","fuerza repartida en un área."],["Pascal (Pa)","unidad de presión."],["Empuje","fuerza hacia arriba que hace un líquido o un gas."],["Desplazar agua","hacerla a un lado para ocupar su lugar."]],
+ casa:"Haz una bolita de plastilina y ponla en un recipiente con agua. Luego dale forma de bote, con la misma plastilina. ¿Cuál flota? ¿Cuál desplaza más agua?"},
+
+{id:"energia",icono:"⚡",t:"Energía y sus cambios",grupo:"Energía y calor",
+ de:"Bolivia: las formas de energía están en los textos de 5.º y 6.º de primaria.",
  idea:"La energía no se crea ni desaparece: pasa de un objeto a otro o cambia de forma.",
  alt:"Una pelota en lo alto de una rampa tiene energía potencial. Al bajar, esa energía se convierte en energía cinética, la del movimiento.",
  partes:[
@@ -78,7 +154,8 @@ const LECCIONES=[
  palabras:[["Energía cinética","la que tiene algo por moverse."],["Energía potencial","la que está guardada, por ejemplo por la altura."],["Julio (J)","unidad de energía y de trabajo."],["Renovable","que se repone en poco tiempo."]],
  casa:"Frota tus manos con rapidez durante 10 segundos. ¿Qué sientes? Escribe la cadena: energía química (comida) → movimiento → ..."},
 
-{id:"calor",icono:"🌡️",t:"Calor y temperatura",base:"oficial",
+{id:"calor",icono:"🌡️",t:"Calor y temperatura",grupo:"Energía y calor",
+ de:"Bolivia: el calor, la temperatura y las escalas están en el texto de 2.º de secundaria.",
  idea:"La temperatura dice qué tan caliente está algo. El calor es la energía que pasa de lo más caliente a lo más frío.",
  alt:"Termómetro con tres marcas: el agua se congela a 0 grados Celsius, el cuerpo humano está cerca de 37 y el agua hierve a 100 al nivel del mar.",
  partes:[
@@ -90,7 +167,38 @@ const LECCIONES=[
  palabras:[["Temperatura","qué tan caliente está algo."],["Calor","energía que pasa de lo caliente a lo frío."],["Aislante térmico","material que deja pasar poco calor."],["Fusión","paso de sólido a líquido."]],
  casa:"Toca con la mano una mesa de madera y una cuchara de metal que lleven horas en la misma habitación. Están a la misma temperatura, pero el metal se siente más frío. ¿Por qué? Pista: conduce mejor el calor de tu mano."},
 
-{id:"electricidad",icono:"🔋",t:"Electricidad e imanes",base:"oficial",
+{id:"sonido",icono:"🔊",t:"Ondas y sonido",grupo:"Ondas: sonido y luz",
+ de:"Bolivia: las ondas y el sonido están en el plan de Física de 3.º de secundaria.",
+ idea:"Una onda lleva energía de un lugar a otro sin llevarse la materia.",
+ alt:"Una onda con su longitud, que va de cresta a cresta, y su amplitud, que es la altura desde el centro.",
+ partes:[
+  ["¿Qué es una onda?",["Si lanzas una piedra a un lago, los círculos se alejan, pero una hoja que flota solo sube y baja en su sitio. El agua no viajó: viajó la energía. Eso es una onda."]],
+  ["Las partes de una onda",["Longitud de onda: distancia entre dos crestas seguidas. Amplitud: la altura desde el centro hasta la cresta. Frecuencia: cuántas ondas pasan en cada segundo. Se mide en hercios (Hz): 5 Hz son 5 ondas por segundo.","Velocidad de la onda = longitud de onda × frecuencia."]],
+  ["El sonido es una vibración que viaja",["Una cuerda de charango vibra, empuja el aire y esa vibración llega hasta tu oído. El sonido necesita un material: aire, agua o un sólido. En el espacio, donde casi no hay materia, no se oye nada.","En el aire viaja a unos 340 m/s. En el agua va más rápido, unos 1500 m/s, y en el acero mucho más."]],
+  ["Agudo, grave, fuerte y suave",["El tono depende de la frecuencia. Frecuencia alta: sonido agudo, como un silbato. Frecuencia baja: sonido grave, como un bombo.","El volumen depende de la amplitud: más amplitud, sonido más fuerte. Las personas oímos más o menos desde 20 hasta 20 000 Hz. Los perros oyen sonidos más agudos."]],
+  ["El eco y la tormenta",["El eco es sonido que rebota. Como va y vuelve, la distancia a la pared es la mitad de lo que recorrió el sonido.","En una tormenta ves el rayo casi al instante, pero el trueno tarda. Cada 3 segundos de espera son cerca de 1 km."]],
+  ["Cuida tus oídos",["Los sonidos muy fuertes dañan el oído y ese daño no se cura. Usa los audífonos con volumen bajo y descansa cada cierto tiempo."]]],
+ ejemplo:["Gritas frente a un cerro y oyes el eco a los 2 s. ¿A qué distancia está el cerro?",["En 2 s, el sonido recorre 340 × 2 = 680 m.","Ese camino es de ida y vuelta. Divido entre 2.","El cerro está a 340 m."]],
+ palabras:[["Onda","vibración que viaja y lleva energía."],["Frecuencia","cuántas ondas hay en un segundo."],["Hercio (Hz)","unidad de frecuencia."],["Amplitud","altura de la onda desde el centro."],["Eco","sonido que rebota y vuelve."]],
+ casa:"Apoya una regla de plástico en el borde de la mesa, sujétala bien y hazla vibrar con suavidad. Prueba con más y con menos regla afuera. ¿Cuándo suena más agudo?"},
+
+{id:"luz",icono:"🌈",t:"La luz y los colores",grupo:"Ondas: sonido y luz",
+ de:"Bolivia: la luz como onda y el espectro electromagnético están en el plan de Física de 3.º de secundaria. Argentina también los incluye.",
+ idea:"Vemos un objeto cuando la luz que sale de él, o que rebota en él, llega a nuestros ojos.",
+ alt:"Un rayo de luz llega a un espejo con un ángulo de 40 grados y rebota con el mismo ángulo de 40 grados.",
+ partes:[
+  ["Cómo viaja la luz",["La luz viaja en línea recta y es lo más rápido que existe: unos 300 000 km en cada segundo. La del Sol tarda unos 8 minutos en llegar a la Tierra.","A diferencia del sonido, puede viajar por el vacío, o sea, donde no hay materia."]],
+  ["Transparente, translúcido y opaco",["Un vidrio limpio es transparente: deja pasar la luz y ves a través de él. Un papel de cebolla es translúcido: pasa luz, pero no ves con claridad. Una puerta es opaca: no deja pasar luz y forma sombra."]],
+  ["Reflexión: la luz rebota",["En un espejo, el rayo sale con el mismo ángulo con que llegó. El ángulo se mide desde la normal, una línea imaginaria perpendicular al espejo (que forma 90° con él).","Una pared también refleja la luz, pero como es áspera la manda hacia todos lados. Por eso ves la pared, pero no tu imagen en ella."]],
+  ["Refracción: la luz se desvía",["Cuando la luz pasa del aire al agua cambia de velocidad y, si entra inclinada, se desvía. Por eso una cuchara en un vaso con agua parece quebrada. Los lentes usan la refracción para juntar o separar la luz."]],
+  ["Los colores",["La luz blanca es una mezcla de colores. Una gota de lluvia los separa y forma el arcoíris.","Una manzana se ve roja porque refleja sobre todo la luz roja y absorbe casi todo el resto. Lo negro absorbe casi toda la luz y por eso se calienta más al sol. Las pantallas mezclan solo luz roja, verde y azul."]],
+  ["La luz que no vemos",["La luz visible es una parte pequeña del espectro electromagnético, la familia completa de estas ondas. De menor a mayor energía: ondas de radio, microondas, infrarrojo, luz visible, ultravioleta, rayos X y rayos gamma.","El satélite boliviano Túpac Katari, lanzado en 2013, se comunica con ondas de radio. La ultravioleta del Sol quema la piel, y en el altiplano llega con más fuerza: usa sombrero y protector solar."]]],
+ ejemplo:["Un rayo llega a un espejo con un ángulo de 40° respecto a la normal. ¿Qué ángulo hay entre el rayo que llega y el que sale?",["Sale con el mismo ángulo: 40° al otro lado de la normal.","Sumo los dos: 40 + 40 = 80.","Entre los dos rayos hay 80°."]],
+ palabras:[["Reflexión","cuando la luz rebota."],["Refracción","cuando la luz se desvía al cambiar de material."],["Normal","línea imaginaria perpendicular a la superficie."],["Espectro","la familia completa de ondas, ordenada."]],
+ casa:"⚠️ Nunca mires al Sol. Pon una moneda en el fondo de una taza y aléjate hasta que el borde la tape. Pide a alguien que eche agua despacio, sin mover la taza. ¿Qué pasa con la moneda? Es la refracción."},
+
+{id:"electricidad",icono:"🔋",t:"Electricidad e imanes",grupo:"Electricidad e imanes",
+ de:"Bolivia: la energía eléctrica y la magnética están en los textos de primaria. España: los circuitos y la ley de Ohm.",
  idea:"La corriente eléctrica es el movimiento ordenado de cargas. Solo circula si el camino está cerrado.",
  alt:"Circuito cerrado: una pila, cables, un interruptor cerrado y un foco encendido.",
  partes:[
@@ -102,5 +210,20 @@ const LECCIONES=[
   ["⚠️ Seguridad",["La electricidad de los enchufes puede matar. No metas objetos en un enchufe, no toques aparatos eléctricos con las manos mojadas y no abras aparatos. Los experimentos se hacen solo con pilas pequeñas y con un adulto. Nunca unas directamente los dos extremos de una pila: se calienta y puede quemar."]]],
  ejemplo:["Una pila de 9 V se conecta a una resistencia de 3 Ω. ¿Qué corriente pasa?",["Corriente = voltaje ÷ resistencia.","9 ÷ 3 = 3.","Pasan 3 A."]],
  palabras:[["Circuito","camino cerrado por donde pasa la corriente."],["Voltio (V)","unidad de voltaje."],["Amperio (A)","unidad de corriente."],["Ohmio (Ω)","unidad de resistencia."],["Polo","cada extremo de un imán."]],
- casa:"Con un imán de refrigerador, prueba 10 objetos de la casa y haz dos listas: los atrae o no los atrae. No lo acerques a tarjetas, celulares ni marcapasos, y no dejes imanes pequeños al alcance de niños: tragarlos es muy peligroso."}
+ casa:"Con un imán de refrigerador, prueba 10 objetos de la casa y haz dos listas: los atrae o no los atrae. No lo acerques a tarjetas, celulares ni marcapasos, y no dejes imanes pequeños al alcance de niños: tragarlos es muy peligroso."},
+
+{id:"circuitos",icono:"💡",t:"Circuitos y electricidad en casa",grupo:"Electricidad e imanes",
+ de:"España: los circuitos, la potencia y el consumo están en su plan de la ESO (12 a 16 años). El electroimán está en el de Argentina.",
+ idea:"La forma de conectar los focos y la potencia de cada aparato deciden cuánta energía se usa.",
+ alt:"A la izquierda, dos focos en serie, uno detrás del otro en un solo camino. A la derecha, dos focos en paralelo, cada uno en su propio camino.",
+ partes:[
+  ["Circuito en serie",["Los focos van uno detrás del otro, en un solo camino. La misma corriente pasa por todos. Si uno se quema, el camino se corta y se apagan todos.","Las resistencias se suman: cada foco que agregas hace más difícil el paso, y todos alumbran menos."]],
+  ["Circuito en paralelo",["Cada foco tiene su propio camino hasta la pila. Todos reciben el mismo voltaje. Si uno se quema, los demás siguen encendidos.","Las casas están conectadas en paralelo: por eso puedes apagar la cocina sin apagar la sala."]],
+  ["La potencia",["La potencia dice qué tan rápido un aparato usa energía. Se mide en vatios (W). Potencia = voltaje × corriente.","Lo que calienta suele tener mucha potencia: la ducha eléctrica, la plancha y la hornilla. Un foco LED tiene muy poca, unos 10 W."]],
+  ["Cómo se mide el consumo",["Energía = potencia × tiempo. En la factura de luz viene en kilovatios-hora (kWh). 1 kWh es lo que usa un aparato de 1000 W en una hora.","Para ahorrar, lo que más ayuda es usar menos tiempo los aparatos que calientan."]],
+  ["Electricidad que hace de imán",["Si enrollas un cable en un clavo de hierro y pasa corriente, el clavo se vuelve imán: es un electroimán. Al cortar la corriente, casi deja de serlo. Los timbres y los motores usan esta idea.","También ocurre al revés: si mueves un imán cerca de un cable enrollado, aparece corriente. Así funcionan los generadores de una represa."]],
+  ["⚠️ Seguridad",["No conectes muchos aparatos en un solo enchufe: pasa demasiada corriente, los cables se calientan y pueden incendiarse. Los térmicos o fusibles cortan la corriente cuando es demasiada. Si algo saca chispas o huele a quemado, no lo toques: avisa a un adulto."]]],
+ ejemplo:["Una ducha eléctrica de 5000 W se usa 2 horas en total. ¿Cuántos kWh son?",["Paso la potencia a kilovatios: 5000 ÷ 1000 = 5 kW.","Energía = potencia × tiempo = 5 × 2.","Son 10 kWh."]],
+ palabras:[["Serie","conexión en un solo camino."],["Paralelo","conexión en varios caminos."],["Vatio (W)","unidad de potencia."],["Kilovatio-hora (kWh)","energía que usa un aparato de 1000 W en una hora."],["Electroimán","imán que funciona con corriente."]],
+ casa:"Con un adulto, y sin desenchufar ni abrir nada, busca la potencia en vatios (W) escrita en tres aparatos o en sus manuales. Ordénalos de menor a mayor. ¿Cuáles calientan?"}
 ];
