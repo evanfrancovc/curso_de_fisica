@@ -41,20 +41,23 @@ h2{margin:24px 0 0}
 .lista li{margin-bottom:3mm;break-inside:avoid}
 .lista li div{padding-left:5mm}
 .hueco{height:12mm}
-#vista{overflow-x:auto}
+#vista{overflow-x:auto}#vista:empty{display:none}
 @media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
+/* Alto para tocarlo con el dedo */
+a[href="/"]{display:inline-block;padding:12px 0}
 </style>
 <style id="papelcss"></style>
 </head>
 <body>
 <main class="panel" id="app"></main>
-<div id="vista"></div>
+<div id="vista" role="region" aria-label="Hojas para imprimir" tabindex="0"></div>
 <script src="lecciones.js"></script>
 <script src="preguntas.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
-<script src="cuenta.js"></script>
+<script src="/comun/v1/avance.js"></script>
 <script>
+const Cuenta=crearAvance({curso:"fisica",prefijo:"fisica",partes:["box","leidas"]});
 const $=id=>document.getElementById(id);
 function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
 const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
@@ -192,7 +195,7 @@ function mostrarHojas(paginas,volver,aviso){
  enMenu=false;const f=PAPEL[sel.papel];
  $("papelcss").textContent=`@page{size:${f.size};margin:0}`;
  $("vista").replaceChildren(...paginas.map(k=>{const h=el("section",{className:"hoja"},...k);h.style.setProperty("--w",f.w+"mm");h.style.setProperty("--h",f.h+"mm");return h}));
- $("app").replaceChildren(btn("← Volver",volver,"sec"),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %."+(aviso?" "+aviso:""),"tip"));
+ $("app").replaceChildren(btn("← Volver",volver,"sec"),el("h1",{textContent:"Hoja para imprimir"}),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %."+(aviso?" "+aviso:""),"tip"));
  window.scrollTo(0,0);
 }
 function hojaLeccion(l){
