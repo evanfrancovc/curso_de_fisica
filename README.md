@@ -4,6 +4,12 @@
 Los temas son para 1.º de secundaria, y algunos de cursos más altos en versión sencilla. Todo va explicado desde cero para que también los siga un alumno de primaria: el curso no se bloquea según el nivel.
 Funciona sin cuenta. Con cuenta, el avance se guarda en Supabase.
 
+## Cómo enseña cada lección
+
+Primero se aprende y después se practica: explicación desde cero, fórmulas explicadas símbolo por símbolo, pasos para resolver, un ejemplo resuelto por cada tipo de problema (con un botón que inventa otro parecido), errores comunes, preguntas con la respuesta escondida y enlaces para saber más. Los textos son propios y están en `explicaciones.js`. La hoja de resumen tiene 4 páginas.
+
+Los enlaces son de PhET (Universidad de Colorado), Vikidia, NASA Space Place, Proyecto Descartes y Wikipedia en español. Se abrieron uno por uno el 28 de diciembre de 2026. De los simuladores solo se pudo comprobar que abren y que su título está en español. Khan Academy no se incluyó porque no se pudo ver el contenido de sus páginas. Como son sitios ajenos, pueden cambiar.
+
 ## De dónde salen los temas
 
 Bolivia es la base. Lo que no está en su plan para estas edades se completó con España y Argentina. Cada lección dice de dónde sale. Revisado el 28 de diciembre de 2026.
@@ -38,4 +44,5 @@ Bolivia es la base. Lo que no está en su plan para estas edades se completó co
 1. **La seguridad**, primero: el último apartado de "Electricidad e imanes" y de "Circuitos y electricidad en casa", y "Prueba en casa" de las 16 lecciones.
 2. Las 8 lecciones agregadas al ampliar el curso: notación científica, gráficas, Newton, máquinas, presión, sonido, luz y circuitos.
 3. Las preguntas de esas lecciones en `preguntas.js`: que haya una sola respuesta correcta.
-4. Una hoja de ejercicios impresa.
+4. Las explicaciones nuevas y los enlaces de "Para saber más", sobre todo los simuladores.
+5. Una hoja de ejercicios y una de resumen impresas.

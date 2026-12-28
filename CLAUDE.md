@@ -5,6 +5,7 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 ## Lo propio de este curso
 
 - Contenido: `lecciones.js` (16 lecciones en 5 grupos; `de` dice de qué país sale cada tema), `preguntas.js` (opción múltiple) y `dibujos/` (un SVG por lección, con el mismo nombre). `ejercicios.js` arma los ejercicios e inventa los problemas con números, `comun/v1/avance.js` de la página principal guarda el avance e `index.html` lo muestra e imprime.
+- `explicaciones.js` lleva lo que se aprende antes de practicar. Sus `ejemplos` van en el mismo orden que los tipos de `PROBLEMAS`: si agregas un tipo de problema, agrega su ejemplo. Abre cada enlace antes de ponerlo: gratuito, en español y apto para menores.
 - Un solo nivel, 1.º de secundaria, abierto a todos: no lo bloquees según el curso del alumno. Explica cada palabra técnica la primera vez.
 - En las preguntas, la respuesta correcta va primero y solo una opción puede ser válida. Su nombre fijo (`medir-01`) guarda el repaso: no lo cambies ni lo repitas.
 - Después de cambiar un problema de `ejercicios.js`, genera muchos y comprueba las respuestas de otra forma. Revisa que las hojas no pasen de una página en carta y A4.

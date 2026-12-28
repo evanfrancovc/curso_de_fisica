@@ -27,6 +27,15 @@ h2{margin:24px 0 0}h3{margin:18px 0 0}
 .preg{font-size:20px;font-weight:700;margin:0;overflow-wrap:anywhere}
 .muestra{height:70px;border-radius:10px;border:2px solid #c9dff0;margin:10px 0}
 .nota{font-size:26px;font-weight:700;margin:0}
+.formula{font-size:19px;font-weight:700;color:#0b63b5;margin:16px 0 0;overflow-wrap:anywhere}
+.pasos{margin:0;padding-left:24px}.pasos li{margin:6px 0;line-height:1.5}
+details{border:2px solid #c9dff0;border-radius:10px;margin-top:10px;padding:0 12px 12px}
+details:not([open]){padding-bottom:0}
+summary{padding:12px 0;cursor:pointer;font-weight:600;line-height:1.4}
+summary:focus-visible,a:focus-visible{outline:3px solid #12304a;outline-offset:2px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.nav button{width:auto;margin:0;font-size:15px}
+.resp{font-weight:700}
+.fuera a{display:inline-block;padding:8px 0;font-weight:600;overflow-wrap:anywhere}
 .tip{color:#4d6478;font-size:14px}
 .dibujo{display:block;width:100%;height:auto;max-height:260px}
 .pista{position:relative;height:44px;border-bottom:6px solid #5b6875;margin-top:8px}
@@ -53,6 +62,7 @@ a[href="/"]{display:inline-block;padding:12px 0}
 <main class="panel" id="app"></main>
 <div id="vista" role="region" aria-label="Hojas para imprimir" tabindex="0"></div>
 <script src="lecciones.js"></script>
+<script src="explicaciones.js"></script>
 <script src="preguntas.js"></script>
 <script src="ejercicios.js"></script>
 <script src="/supabase.js"></script>
@@ -63,7 +73,7 @@ const $=id=>document.getElementById(id);
 function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
 const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
 // El número y su unidad no se separan al final del renglón.
-const junta=t=>t.replace(/(\d) (?=(?:[kcm]?m|[kc]?g|m?L|km\/h|m\/s|°[CF]|[sNJKVAΩhW]|Wh|kWh|Pa|Hz)(?![\wáéíóú]))/g,"$1\u00a0");
+const junta=t=>t.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0").replace(/(\d) (?=(?:[kcm]?m|[kc]?g|m?L|km\/h|m\/s|°[CF]|[sNJKVAΩhW]|Wh|kWh|Pa|Hz)(?![\wáéíóú]))/g,"$1\u00a0");
 const p=(t,className)=>el("p",{textContent:junta(t),className:className||""});
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const sel=Object.assign({papel:"carta"},rd("fisica:eleccion"));
@@ -104,17 +114,38 @@ function elegirPapel(){
 function practicar(tema){jugar({tema,titulo:NOMBRE[tema]||"Todo mezclado",lote:()=>tanda(tema,semillaJuego(),Cuenta.vista)})}
 
 // ----- Lección -----
+const lista=(xs,tag)=>el(tag||"ol",{className:"pasos"},...xs.map(x=>el("li",{textContent:junta(x)})));
+const tarjeta=(id,t,...kids)=>{const h=el("h2",{textContent:t});h.tabIndex=-1;return el("section",{className:"card",id},h,...kids)};
+const plegado=(t,...kids)=>el("details",{},el("summary",{textContent:junta(t)}),...kids);
+const nota=(a,b)=>el("p",{},el("strong",{textContent:a+" "}),junta(b));
+const verFormulas=fs=>fs.flatMap(([f,lee,partes])=>[p(f,"formula"),p(lee),...(partes.length?[el("ul",{className:"pasos"},...partes.map(([a,b])=>el("li",{},el("strong",{textContent:a+": "}),junta(b))))]:[])]);
+// Un ejemplo por cada tipo de problema. "Otro parecido" inventa uno nuevo del mismo tipo.
+function verEjemplo(id,[nombre,t,pasos,a],k){
+ const otro=el("div",{role:"status"}),d=plegado(nombre+": "+t,lista(pasos),p("Respuesta: "+conPunto(a),"resp"),
+  btn("🎲 Ver otro parecido",()=>{const e=PROBLEMAS[id][k](azar(semillaJuego()));otro.replaceChildren(p(e.t,"resp"),p(e.exp),p("Respuesta: "+conPunto(e.a),"resp"))},"sec"),otro);
+ return d;
+}
+const irA=id=>{const s=$(id);s.scrollIntoView();s.querySelector("h2").focus({preventScroll:true})};
 function leccion(i){
  enMenu=false;$("vista").replaceChildren();
- const l=LECCIONES[i],num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()}),h=el("h1",{textContent:`${l.icono} ${l.t}`});
+ const l=LECCIONES[i],x=EXPLICACIONES[l.id],num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()}),h=el("h1",{textContent:`${l.icono} ${l.t}`});
  $("app").replaceChildren(btn("← Menú",menu,"sec"),h,el("div",{className:"card idea",textContent:"💡 "+l.idea}),
   p("🌎 De dónde sale. "+l.de,"tip"),
+  el("nav",{className:"card"},el("h2",{textContent:"En esta lección"}),el("div",{className:"nav"},...[["aprende","📖 Aprende"],["metodo","🧭 Cómo se resuelve"],["ejemplos","✏️ Ejemplos"],["errores","🚧 Errores comunes"],["prueba","🤔 Compruébalo"],["enlaces","🔗 Para saber más"],["practica","▶️ Practicar"]].map(([d,t])=>btn(t,()=>irA(d),"sec")))),
+  tarjeta("aprende",x.inicio[0],...x.inicio[1].map(y=>p(y))),
   el("div",{className:"card"},dibujo(l)),
-  ...l.partes.map(([t,ps])=>el("section",{className:"card"},el("h2",{textContent:t}),...ps.map(x=>p(x)))),
+  ...[...l.partes,...x.mas].map(([t,ps])=>el("section",{className:"card"},el("h2",{textContent:t}),...ps.map(y=>p(y)))),
   ...(LAB[l.id]?[LAB[l.id]()]:[]),
-  el("section",{className:"card"},el("h2",{textContent:"✏️ Ejemplo resuelto"}),el("p",{},el("strong",{textContent:l.ejemplo[0]})),el("ol",{},...l.ejemplo[1].map(textContent=>el("li",{textContent})))),
-  el("section",{className:"card"},el("h2",{textContent:"📒 Palabras nuevas"}),...l.palabras.map(([a,b])=>el("p",{},el("strong",{textContent:a+": "}),b))),
-  el("section",{className:"card"},el("h2",{textContent:"🏠 Prueba en casa"}),p(l.casa)),
+  tarjeta("metodo","🧭 Cómo se resuelve",...(x.formulas.length?[el("h3",{textContent:"Las fórmulas, explicadas"}),...verFormulas(x.formulas)]:[]),el("h3",{textContent:"Paso a paso"}),lista(x.metodo)),
+  tarjeta("ejemplos","✏️ Ejemplos resueltos",el("p",{},el("strong",{textContent:junta(l.ejemplo[0])})),lista(l.ejemplo[1]),
+   p("Aquí hay uno de cada tipo de problema que saldrá en la práctica. Intenta resolverlo antes de abrirlo."),...x.ejemplos.map((e,k)=>verEjemplo(l.id,e,k))),
+  tarjeta("errores","🚧 Errores comunes",...x.errores.flatMap(([mal,bien])=>[nota("❌",mal),nota("✅",bien)])),
+  tarjeta("prueba","🤔 Compruébalo tú",p("Piensa la respuesta y después toca para verla."),...x.prueba.map(([q,a])=>plegado(q,p(a)))),
+  tarjeta("palabras","📒 Palabras nuevas",...l.palabras.map(([a,b])=>el("p",{},el("strong",{textContent:a+": "}),b))),
+  tarjeta("casa","🏠 Prueba en casa",p(l.casa)),
+  tarjeta("enlaces","🔗 Para saber más",p("Son páginas gratuitas de otros sitios, en español. Se abren en otra pestaña y necesitan internet. Si algo no te parece bien, ciérralo y avisa a un adulto.","tip"),
+   ...x.enlaces.map(([t,href,d])=>el("p",{className:"fuera"},el("a",{href,textContent:t+" ↗",target:"_blank",rel:"noopener noreferrer"}),el("br"),d))),
+  tarjeta("practica","▶️ Ahora practica",p("Si algo no quedó claro, vuelve a los ejemplos. No hay apuro.")),
   btn("✅ Ya la leí: practicar (10 ejercicios)",()=>{Cuenta.leer(l.id);practicar(l.id)}),
   el("h2",{textContent:"Para imprimir"}),...elegirPapel(),btn("📄 Resumen de la lección",()=>hojaLeccion(l),"sec"),
   el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite la misma hoja)"}),num,
@@ -242,12 +273,15 @@ function mostrarHojas(paginas,volver,aviso){
  window.scrollTo(0,0);
 }
 function hojaLeccion(l){
- const i=LECCIONES.indexOf(l),mitad=Math.ceil(l.partes.length/2);
- const partes=x=>x.flatMap(([t,ps])=>[el("h3",{textContent:t}),...ps.map(y=>p(y))]);
+ const i=LECCIONES.indexOf(l),x=EXPLICACIONES[l.id],mitad=Math.ceil(l.partes.length/2),h3=t=>el("h3",{textContent:t});
+ const partes=x=>x.flatMap(([t,ps])=>[h3(t),...ps.map(y=>p(y))]),pasos=xs=>xs.map((y,j)=>p(`${j+1}. ${y}`));
  mostrarHojas([
   [titulo(`Física · Lección ${i+1} · ${l.t}`),el("p",{},el("strong",{textContent:l.idea})),p(l.de),dibujo(l),...partes(l.partes.slice(0,mitad))],
-  [titulo(l.t+" (continuación)"),...partes(l.partes.slice(mitad)),el("h3",{textContent:"Ejemplo resuelto"}),p(l.ejemplo[0]),...l.ejemplo[1].map((x,j)=>p(`${j+1}. ${x}`)),
-   el("h3",{textContent:"Palabras nuevas"}),...l.palabras.map(([a,b])=>el("p",{},el("strong",{textContent:a+": "}),b)),el("h3",{textContent:"Prueba en casa"}),p(l.casa)]],()=>leccion(i));
+  [titulo(l.t+" (continuación)"),...partes(l.partes.slice(mitad)),h3("Ejemplo resuelto"),p(l.ejemplo[0]),...pasos(l.ejemplo[1]),
+   h3("Palabras nuevas"),...l.palabras.map(([a,b])=>el("p",{},el("strong",{textContent:a+": "}),b)),h3("Prueba en casa"),p(l.casa)],
+  [titulo(l.t+" · Explicación desde cero"),...partes([x.inicio,...x.mas]),h3("Errores comunes"),...x.errores.map(([mal,bien])=>nota("✗ "+mal,"→ "+bien))],
+  [titulo(l.t+" · Cómo se resuelve"),...x.formulas.map(([f,lee])=>nota(f+".",lee)),h3("Paso a paso"),...pasos(x.metodo),
+   ...x.ejemplos.flatMap(([n,t,ps,a])=>[h3("Ejemplo: "+n),p(t),...pasos(ps),p("Respuesta: "+conPunto(a))])]],()=>leccion(i));
  document.querySelectorAll(".hoja").forEach(h=>h.classList.add("resumen"));
 }
 function hojaEjercicios(tema,n){
