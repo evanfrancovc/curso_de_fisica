@@ -16,7 +16,7 @@ const LECCIONES=[
  casa:"Mide el largo de tu mesa con palmos y pide a otra persona que haga lo mismo. Luego mídanlo con una regla o cinta métrica. ¿En cuál caso se parecen más los resultados?"},
 
 {id:"unidades",icono:"🔁",t:"Cambiar de unidades",grupo:"Medir",
- de:"Bolivia: los prefijos están en el plan de 1.º de secundaria, y la conversión de unidades, en el de 3.º.",
+ de:"Bolivia: los prefijos están en el plan de 1.º de secundaria, y las unidades, en el texto de 2.º.",
  idea:"1 kilómetro y 1000 metros son la misma distancia, escrita de dos maneras.",
  alt:"Escalera de unidades: de kilómetro a metro se multiplica por 1000, de metro a centímetro por 100 y de centímetro a milímetro por 10.",
  partes:[
@@ -43,7 +43,7 @@ const LECCIONES=[
  casa:"Mide el largo de un cuaderno con una regla. Escribe solo las cifras que de verdad puedes ver. Compara con otra persona: ¿en qué cifra se diferencian?"},
 
 {id:"notacion",icono:"🌌",t:"Números muy grandes y muy pequeños",grupo:"Medir",
- de:"Bolivia: la notación científica está en el plan de Física de 3.º de secundaria, y los prefijos, en 1.º.",
+ de:"Bolivia: la notación científica está en el texto de 2.º de secundaria, y los prefijos, en el plan de 1.º.",
  idea:"La notación científica escribe números enormes o diminutos con pocas cifras, usando potencias de 10.",
  alt:"El número 384 000 000 se escribe 3,84 por 10 a la 8, porque la coma se mueve 8 lugares hacia la izquierda.",
  partes:[

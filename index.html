@@ -82,7 +82,7 @@ function menu(){
   el("p",{},el("a",{href:"/",textContent:"← Todos los cursos"})),
   el("h1",{textContent:"🔭 Curso de Física"}),
   p(Cuenta.texto(),"tip"),
-  p("Son temas de 1.º de secundaria, explicados desde cero. Si estás en primaria, también son para ti: empieza por la lección 1."),
+  p("Son temas para 1.º de secundaria, y algunos de cursos más altos en versión sencilla. Todo se explica desde cero. Si estás en primaria, también es para ti: empieza por la lección 1."),
   toca.length?btn(`🔁 Repaso de hoy (${toca.length} ${toca.length===1?"pregunta":"preguntas"})`,()=>jugar({tema:"repaso",titulo:"Repaso de hoy",lote:()=>tandaRepaso(toca,semillaJuego())}))
    :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Practica una lección, y mañana tendrás tu primer repaso.","tip"),
   el("h2",{textContent:"Lecciones"}),
