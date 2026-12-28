@@ -4,12 +4,12 @@ Las reglas completas están en el `CLAUDE.md` del repositorio de la página prin
 
 ## Lo propio de este curso
 
-- Contenido: `lecciones.js` (8 lecciones), `preguntas.js` (opción múltiple) y `dibujos/` (un SVG por lección, con el mismo nombre). `ejercicios.js` arma los ejercicios e inventa los problemas con números, `cuenta.js` guarda el avance e `index.html` lo muestra e imprime.
+- Contenido: `lecciones.js` (8 lecciones), `preguntas.js` (opción múltiple) y `dibujos/` (un SVG por lección, con el mismo nombre). `ejercicios.js` arma los ejercicios e inventa los problemas con números, `comun/v1/avance.js` de la página principal guarda el avance e `index.html` lo muestra e imprime.
 - Un solo nivel, 1.º de secundaria, abierto a todos: no lo bloquees según el curso del alumno. Explica cada palabra técnica la primera vez.
 - En las preguntas, la respuesta correcta va primero y solo una opción puede ser válida. Su nombre fijo (`medir-01`) guarda el repaso: no lo cambies ni lo repitas.
 - Después de cambiar un problema de `ejercicios.js`, genera muchos y comprueba las respuestas de otra forma. Revisa que las hojas no pasen de una página en carta y A4.
 - La misma semilla debe dar la misma hoja. Si agregas o cambias ejercicios, avisa que las hojas ya impresas con ese número pueden cambiar.
-- El avance vive en `public.progress` con `course = "fisica"`, y en `localStorage` con el prefijo `fisica:`. Si agregas un dato, agrégalo también en `juntar`, `completo` y `falta`.
+- El avance vive en `public.progress` con `course = "fisica"`, y en `localStorage` con el prefijo `fisica:`. Si agregas un dato, agrégalo también en `juntar` y `falta` de `comun/v1/avance.js`, y prueba los seis cursos que lo usan.
 - Para calcular se usa 10 N/kg de gravedad; el laboratorio de pesos usa valores más exactos.
 - Los experimentos deben ser seguros en casa: nada de enchufes, fuego ni químicos.
 - Las preguntas son públicas: sirven para practicar, no para certificados.
