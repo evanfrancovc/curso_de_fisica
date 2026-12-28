@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso de Física</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#eef5fb;color:#12304a;margin:0;padding:16px}
+.panel{max-width:640px;margin:0 auto}
+label{display:block;font-weight:600;margin:12px 0 4px}
+select,input,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #c9dff0;background:#fff;color:inherit;width:100%;box-sizing:border-box}
+input[type=range]{padding:0;height:32px;accent-color:#0b63b5}
+button{background:#0b63b5;color:#fff;border-color:#0b63b5;font-weight:700;margin-top:12px;cursor:pointer}
+button.sec{background:#fff;color:#0b63b5}
+button.op{background:#fff;color:inherit;border-color:#c9dff0;font-weight:400;text-align:left}
+button.tema{background:#fff;color:inherit;border-color:#c9dff0;font-weight:400;text-align:left;display:block}
+button.tema b{display:block;color:#0b63b5}button.tema span{font-size:14px;color:#4d6478}
+button:disabled{cursor:default}
+button.bien{border-color:#2e9e5b;background:#eafaf0}button.mal{border-color:#d9534f;background:#fdeeee}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #12304a;outline-offset:2px}
+a{color:#0b63b5}
+h2{margin:24px 0 0}
+.card{background:#fff;border:2px solid #c9dff0;border-radius:14px;padding:16px;margin-top:12px}
+.card h2{margin:0}.card p{line-height:1.55}
+.ok{border-color:#2e9e5b;background:#eafaf0}.bad{border-color:#d9534f;background:#fdeeee}
+.idea{border-color:#0b63b5;font-weight:600}
+.preg{font-size:20px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.nota{font-size:26px;font-weight:700;margin:0}
+.tip{color:#4d6478;font-size:14px}
+.dibujo{display:block;width:100%;height:auto;max-height:260px}
+.pista{position:relative;height:44px;border-bottom:6px solid #5b6875;margin-top:8px}
+.pista span{position:absolute;bottom:0;font-size:30px;line-height:1;transform:translateX(-50%) scaleX(-1)}
+.hoja{background:#fff;margin:16px auto;box-sizing:border-box;padding:13mm;box-shadow:0 2px 12px #0002;width:var(--w);min-height:var(--h);color:#000;font-size:13px}
+.hoja.resumen{font-size:15px}
+.cab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5mm}
+.hoja h2{font-size:16px;margin:0 0 3mm}
+.hoja h3{font-size:1.08em;margin:3mm 0 1mm}
+.hoja p{margin:0 0 2mm;line-height:1.35}
+.hoja .dibujo{width:100mm;max-height:48mm;margin:0 auto 2mm}
+.lista{margin:0;padding:0;list-style:none}
+.lista li{margin-bottom:3mm;break-inside:avoid}
+.lista li div{padding-left:5mm}
+.hueco{height:12mm}
+#vista{overflow-x:auto}
+@media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
+</style>
+<style id="papelcss"></style>
+</head>
+<body>
+<main class="panel" id="app"></main>
+<div id="vista"></div>
+<script src="lecciones.js"></script>
+<script src="preguntas.js"></script>
+<script src="ejercicios.js"></script>
+<script src="/supabase.js"></script>
+<script src="cuenta.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
+const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
+// El número y su unidad no se separan al final del renglón.
+const junta=t=>t.replace(/(\d) (?=(?:[kcm]?m|[kc]?g|m?L|km\/h|m\/s|°[CF]|[sNJKVAΩhW]|Wh)(?![\wáéíóú]))/g,"$1\u00a0");
+const p=(t,className)=>el("p",{textContent:junta(t),className:className||""});
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sel=Object.assign({papel:"carta"},rd("fisica:eleccion"));
+const PAPEL={carta:{w:215.9,h:279.4,size:"letter"},a4:{w:210,h:297,size:"A4"}};
+let enMenu=true;
+const conPunto=t=>/[.?!:]$/.test(t)?t:t+".";
+const semilla=()=>1000+Math.floor(Math.random()*9000);
+const semillaJuego=()=>semilla()*7919+Date.now()%7919;
+const dibujo=l=>el("img",{className:"dibujo",src:`dibujos/${l.id}.svg`,alt:l.alt});
+const subir=n=>{window.scrollTo(0,0);n.tabIndex=-1;n.focus({preventScroll:true})};
+
+function menu(){
+ $("vista").replaceChildren();enMenu=true;
+ const toca=Cuenta.pendientes(k=>BANCO.has(k)),mezcla=Cuenta.record("mezclado");
+ $("app").replaceChildren(
+  el("p",{},el("a",{href:"/",textContent:"← Todos los cursos"})),
+  el("h1",{textContent:"🔭 Curso de Física"}),
+  p(Cuenta.texto(),"tip"),
+  p("Son temas de 1.º de secundaria, explicados desde cero. Si estás en primaria, también son para ti: empieza por la lección 1."),
+  toca.length?btn(`🔁 Repaso de hoy (${toca.length} ${toca.length===1?"pregunta":"preguntas"})`,()=>jugar({tema:"repaso",titulo:"Repaso de hoy",lote:()=>tandaRepaso(toca,semillaJuego())}))
+   :p(Cuenta.hayRepaso()?"🔁 Hoy no toca repasar nada. ¡Vuelve mañana!":"🔁 Practica una lección, y mañana tendrás tu primer repaso.","tip"),
+  el("h2",{textContent:"Lecciones"}),
+  ...LECCIONES.map((l,i)=>{const r=Cuenta.record(l.id);
+   const b=btn("",()=>leccion(i),"tema");b.append(el("b",{textContent:`${i+1}. ${l.icono} ${l.t}`}),el("span",{textContent:(Cuenta.leida(l.id)?"✅ Leída":"Sin leer")+(r!=null?` · 🏆 Récord: ${r}/10`:"")}));return b}),
+  el("h2",{textContent:"Todo mezclado"}),
+  btn("▶️ 10 ejercicios de todos los temas",()=>practicar("mezclado")),
+  p(mezcla!=null?`🏆 Tu récord aquí: ${mezcla}/10`:"Mejor después de leer varias lecciones.","tip"),
+  el("h2",{textContent:"Hojas para imprimir"}),
+  p("Dentro de cada lección hay una hoja de resumen y una de ejercicios.","tip"),
+  ...elegirPapel(),btn("📄 Ejercicios mezclados",()=>hojaEjercicios("mezclado",semilla()),"sec"));
+}
+function elegirPapel(){
+ const s=el("select",{id:"papel"});[["carta","Carta"],["a4","A4"]].forEach(([v,t])=>s.add(new Option(t,v)));s.value=sel.papel;
+ s.onchange=()=>{sel.papel=s.value;wr("fisica:eleccion",sel)};
+ return[el("label",{htmlFor:"papel",textContent:"Papel de tu impresora"}),s];
+}
+function practicar(tema){jugar({tema,titulo:NOMBRE[tema]||"Todo mezclado",lote:()=>tanda(tema,semillaJuego(),Cuenta.vista)})}
+
+// ----- Lección -----
+function leccion(i){
+ enMenu=false;$("vista").replaceChildren();
+ const l=LECCIONES[i],num=el("input",{id:"num",type:"number",min:1000,max:9999,value:semilla()}),h=el("h1",{textContent:`${l.icono} ${l.t}`});
+ $("app").replaceChildren(btn("← Menú",menu,"sec"),h,el("div",{className:"card idea",textContent:"💡 "+l.idea}),
+  el("div",{className:"card"},dibujo(l)),
+  ...l.partes.map(([t,ps])=>el("section",{className:"card"},el("h2",{textContent:t}),...ps.map(x=>p(x)))),
+  ...(LAB[l.id]?[LAB[l.id]()]:[]),
+  el("section",{className:"card"},el("h2",{textContent:"✏️ Ejemplo resuelto"}),el("p",{},el("strong",{textContent:l.ejemplo[0]})),el("ol",{},...l.ejemplo[1].map(textContent=>el("li",{textContent})))),
+  el("section",{className:"card"},el("h2",{textContent:"📒 Palabras nuevas"}),...l.palabras.map(([a,b])=>el("p",{},el("strong",{textContent:a+": "}),b))),
+  el("section",{className:"card"},el("h2",{textContent:"🏠 Prueba en casa"}),p(l.casa)),
+  btn("✅ Ya la leí: practicar (10 ejercicios)",()=>{Cuenta.leer(l.id);practicar(l.id)}),
+  el("h2",{textContent:"Para imprimir"}),...elegirPapel(),btn("📄 Resumen de la lección",()=>hojaLeccion(l),"sec"),
+  el("label",{htmlFor:"num",textContent:"Número de hoja (el mismo número repite la misma hoja)"}),num,
+  btn("📄 Hoja de ejercicios",()=>hojaEjercicios(l.id,Math.min(9999,Math.max(1000,Math.floor(+num.value)||semilla()))),"sec"),
+  ...(i+1<LECCIONES.length?[btn("Siguiente lección: "+LECCIONES[i+1].t,()=>leccion(i+1),"sec")]:[]));
+ subir(h);
+}
+
+// ----- Laboratorios: mueve los controles y mira qué cambia -----
+function control(etiqueta,min,max,valor,unidad,cambio,step){
+ const t=el("span"),i=el("input",{type:"range"});Object.assign(i,{min,max,step:step||1,value:valor});
+ const ver=()=>{t.textContent=con(+i.value,unidad);i.setAttribute("aria-valuetext",t.textContent)};
+ i.oninput=()=>{ver();cambio()};ver();
+ return{valor:()=>+i.value,nodo:el("label",{},etiqueta+": ",t,i)};
+}
+const lab=(titulo,...n)=>el("section",{className:"card"},el("h2",{textContent:"🧪 "+titulo}),...n);
+const salida=()=>{const n=p("","preg");n.setAttribute("role","status");return n};
+const LAB={
+ movimiento(){
+  const auto=el("span",{textContent:"🚗"}),s=salida(),ver=()=>{const d=v.valor()*t.valor();auto.style.left=4+d/200*92+"%";s.textContent=`${v.valor()} m/s × ${t.valor()} s = ${d} m`};
+  const v=control("Velocidad",0,20,10,"m/s",()=>ver()),t=control("Tiempo",0,10,3,"s",()=>ver());ver();
+  auto.setAttribute("aria-hidden","true");
+  return lab("Mueve el auto",p("La pista mide 200 m. Cambia la velocidad y el tiempo."),v.nodo,t.nodo,el("div",{className:"pista"},auto),s);
+ },
+ fuerzas(){
+  const s=salida(),lugar=el("select",{id:"lugar"});[["En la Tierra",9.8],["En la Luna",1.6],["En Marte",3.7],["En Júpiter",24.8]].forEach(([a,g])=>lugar.add(new Option(`${a} (${num(g)} N por kg)`,g)));
+  const ver=()=>{s.textContent=`Masa: ${m.valor()} kg. Peso: ${con(m.valor()*lugar.value,"N")}`};
+  const m=control("Masa",1,80,40,"kg",()=>ver());lugar.onchange=ver;ver();
+  return lab("Pesa lo mismo en otros mundos",p("La masa no cambia al viajar. El peso sí. Aquí usamos valores más exactos de la gravedad."),m.nodo,el("label",{htmlFor:"lugar",textContent:"Lugar"}),lugar,s);
+ },
+ calor(){
+  const s=salida(),ver=()=>{const c=t.valor();s.textContent=`${con(c,"°C")} = ${con(c+273,"K")} = ${con(c*9/5+32,"°F")}`};
+  const t=control("Temperatura",-20,100,20,"°C",()=>ver());ver();
+  return lab("Una temperatura, tres escalas",t.nodo,s);
+ },
+ electricidad(){
+  const s=salida(),ver=()=>{const i=v.valor()/o.valor();s.textContent=`${v.valor()} V ÷ ${o.valor()} Ω = ${Number.isInteger(i*100)?"":"casi "}${con(Math.round(i*100)/100,"A")}`};
+  const v=control("Voltaje",1,12,9,"V",()=>ver()),o=control("Resistencia",1,20,3,"Ω",()=>ver());ver();
+  return lab("Cambia la corriente",p("¿Qué pasa si subes el voltaje? ¿Y si subes la resistencia?"),v.nodo,o.nodo,s);
+ }
+};
+
+// ----- Práctica -----
+function jugar(op){
+ enMenu=false;$("vista").replaceChildren();
+ const {tema,titulo}=op,lote=op.lote(),fallos=[],zona=el("div"),h=el("h1",{textContent:titulo});let i=0,bien=0;
+ // Al salir a mitad de la ronda, las preguntas ya respondidas también se guardan en la cuenta.
+ const salir=()=>{if(i<lote.length)Cuenta.sincronizar();menu()};
+ $("app").replaceChildren(btn("← Menú",salir,"sec"),h,zona);
+ const fin=()=>{
+  Cuenta.guardar({f:new Date().toISOString(),tema,bien,total:lote.length});
+  const h=el("h1",{textContent:"¡Ronda terminada!"}),n=LECCIONES.findIndex(l=>l.id===tema);
+  $("app").replaceChildren(h,el("div",{className:"card ok"},p(`${bien} / ${lote.length}`,"nota")),
+   ...(fallos.length?[el("h2",{textContent:"Para repasar"}),...fallos.map(e=>el("div",{className:"card"},el("strong",{textContent:e.t}),p("Respuesta: "+conPunto(e.a)),p("💡 "+e.exp)))]:[]),
+   ...(tema==="repaso"?[]:[btn("Otra ronda",()=>jugar(op))]),
+   ...(n>=0?[btn("Volver a la lección",()=>leccion(n),"sec")]:[]),btn("Volver al menú",menu,"sec"));
+  subir(h);
+ };
+ const paso=()=>{
+  if(i>=lote.length){fin();return}
+  const e=lote[i];let listo=false;
+  const botones=e.ops.map(o=>btn(o,null,"op"));
+  botones.forEach((b,j)=>b.onclick=()=>{
+   if(listo)return;listo=true;const acierto=e.ops[j]===e.a;
+   if(acierto)bien++;else fallos.push(e);
+   if(e.k)Cuenta.marcar(e.k,acierto);
+   botones.forEach((x,q)=>{x.disabled=true;if(e.ops[q]===e.a)x.classList.add("bien")});if(!acierto)b.classList.add("mal");
+   const fb=el("div",{className:"card "+(acierto?"ok":"bad")},p(acierto?"¡Correcto! 🎉":`Casi. La respuesta es: ${conPunto(e.a)}`),p("💡 "+e.exp));
+   fb.setAttribute("role","status");
+   const sig=btn("Continuar",()=>{i++;paso()});zona.append(fb,sig);sig.focus();sig.scrollIntoView({block:"nearest"});
+  });
+  zona.replaceChildren(p(`Ejercicio ${i+1} de ${lote.length}`),el("div",{className:"card"},p(e.t,"preg"),...(e.numero?[p("Haz la cuenta en una hoja antes de elegir.","tip")]:[])),...botones);
+ };
+ paso();subir(h);
+}
+
+// ----- Hojas -----
+const datos=()=>el("div",{className:"cab"},el("span",{textContent:"Nombre: ______________________"}),el("span",{textContent:"Fecha: ______________"}));
+const titulo=t=>el("h2",{textContent:t}),ABC="abc";
+function mostrarHojas(paginas,volver,aviso){
+ enMenu=false;const f=PAPEL[sel.papel];
+ $("papelcss").textContent=`@page{size:${f.size};margin:0}`;
+ $("vista").replaceChildren(...paginas.map(k=>{const h=el("section",{className:"hoja"},...k);h.style.setProperty("--w",f.w+"mm");h.style.setProperty("--h",f.h+"mm");return h}));
+ $("app").replaceChildren(btn("← Volver",volver,"sec"),btn("🖨️ Imprimir",()=>window.print()),p("Imprime al 100 %."+(aviso?" "+aviso:""),"tip"));
+ window.scrollTo(0,0);
+}
+function hojaLeccion(l){
+ const i=LECCIONES.indexOf(l),mitad=Math.ceil(l.partes.length/2);
+ const partes=x=>x.flatMap(([t,ps])=>[el("h3",{textContent:t}),...ps.map(y=>p(y))]);
+ mostrarHojas([
+  [titulo(`Física · Lección ${i+1} · ${l.t}`),el("p",{},el("strong",{textContent:l.idea})),dibujo(l),...partes(l.partes.slice(0,mitad))],
+  [titulo(l.t+" (continuación)"),...partes(l.partes.slice(mitad)),el("h3",{textContent:"Ejemplo resuelto"}),p(l.ejemplo[0]),...l.ejemplo[1].map((x,j)=>p(`${j+1}. ${x}`)),
+   el("h3",{textContent:"Palabras nuevas"}),...l.palabras.map(([a,b])=>el("p",{},el("strong",{textContent:a+": "}),b)),el("h3",{textContent:"Prueba en casa"}),p(l.casa)]],()=>leccion(i));
+ document.querySelectorAll(".hoja").forEach(h=>h.classList.add("resumen"));
+}
+function hojaEjercicios(tema,n){
+ const i=LECCIONES.findIndex(l=>l.id===tema),lote=tanda(tema,n),t=`Física · ${NOMBRE[tema]||"Todo mezclado"} · Hoja ${n}`;
+ // En papel, los problemas no llevan opciones: se resuelven en el espacio en blanco.
+ const linea=(e,j)=>el("li",{},el("strong",{textContent:`${j+1}) ${e.t}`}),...(e.numero?[el("div",{className:"hueco"}),el("div",{textContent:"Respuesta: ______________________"})]:e.ops.map((o,q)=>el("div",{textContent:`${ABC[q]}) ${o}`}))));
+ const respuesta=(e,j)=>el("li",{},p(`${j+1}) ${e.numero?"":ABC[e.ops.indexOf(e.a)]+") "}${conPunto(e.a)} ${e.exp}`));
+ mostrarHojas([
+  [datos(),titulo(t),p("Marca la respuesta correcta o resuelve el problema. Escribe la unidad."),el("ul",{className:"lista"},...lote.map(linea))],
+  [titulo("Respuestas · "+t),el("ul",{className:"lista"},...lote.map(respuesta))]],i<0?menu:()=>leccion(i),"La última página tiene las respuestas: sepárala antes de resolver.");
+}
+$("app").replaceChildren(p("Cargando…"));
+Cuenta.iniciar(()=>{if(enMenu)menu()});
+</script>
+</body>
+</html>

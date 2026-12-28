@@ -1,0 +1,106 @@
+// Las 8 lecciones, en el orden recomendado. El dibujo está en dibujos/<id>.svg.
+// base: "oficial" (tema que aparece en los textos del Ministerio) o "propuesta" (lo agregamos nosotros). Ver README.md.
+const LECCIONES=[
+{id:"medir",icono:"📏",t:"Qué es la física y cómo medimos",base:"oficial",
+ idea:"La física estudia cómo funciona el mundo. Para estudiarlo, primero hay que medirlo.",
+ alt:"Una regla mide un lápiz que va desde la marca de 2 cm hasta la de 9 cm. El lápiz mide 7 cm.",
+ partes:[
+  ["¿Qué estudia la física?",["¿Por qué se cae una pelota? ¿Por qué se calienta una olla? ¿Cómo se prende un foco? La física busca respuestas a preguntas como esas: estudia el movimiento, las fuerzas, la energía, el calor, la luz y la electricidad.","En física no basta con opinar: se observa, se mide y se comprueba. Si otra persona repite la medición con cuidado, debe obtener casi lo mismo."]],
+  ["Magnitud y unidad",["Una magnitud es algo que se puede medir: la longitud (qué tan largo es), la masa (cuánta materia tiene), el tiempo o la temperatura. La alegría o la belleza no son magnitudes físicas, porque no hay un aparato que las mida con una unidad.","Medir es comparar con una unidad. Si una mesa mide 2 metros, significa que en ella caben 2 veces un metro. Por eso toda medida tiene dos partes: un número y una unidad. Decir \"mide 2\" no alcanza: ¿2 metros o 2 centímetros?"]],
+  ["Las mismas unidades para todos",["Antes la gente medía con palmos y pasos, pero no todos tenemos la mano igual. Por eso los países acordaron el Sistema Internacional de Unidades (SI).","El SI tiene 7 magnitudes fundamentales o de base. Las tres que más usarás son: longitud en metros (m), masa en kilogramos (kg) y tiempo en segundos (s). Las otras son temperatura (kelvin, K), corriente eléctrica (amperio, A), cantidad de sustancia (mol) e intensidad luminosa (candela, cd).","Las magnitudes derivadas se forman combinando las de base. Por ejemplo, la velocidad combina longitud y tiempo: metros por segundo (m/s)."]],
+  ["Medir bien",["Pon el ojo justo frente a la marca, revisa desde qué número empieza el objeto y repite la medida. Si salen valores un poco distintos, calcula el promedio: súmalos y divide entre cuántos son."]]],
+ ejemplo:["Un lápiz empieza en la marca de 2 cm y termina en la de 9 cm. ¿Cuánto mide?",["No empieza en 0, así que no basta con leer el final.","Resta: 9 cm − 2 cm = 7 cm.","El lápiz mide 7 cm. Escribe siempre la unidad."]],
+ palabras:[["Magnitud","algo que se puede medir."],["Unidad","la medida que usamos para comparar, como el metro."],["SI","Sistema Internacional de Unidades."],["Promedio","la suma de los valores dividida entre cuántos son."]],
+ casa:"Mide el largo de tu mesa con palmos y pide a otra persona que haga lo mismo. Luego mídanlo con una regla o cinta métrica. ¿En cuál caso se parecen más los resultados?"},
+
+{id:"unidades",icono:"🔁",t:"Cambiar de unidades",base:"oficial",
+ idea:"1 kilómetro y 1000 metros son la misma distancia, escrita de dos maneras.",
+ alt:"Escalera de unidades: de kilómetro a metro se multiplica por 1000, de metro a centímetro por 100 y de centímetro a milímetro por 10.",
+ partes:[
+  ["¿Para qué cambiar de unidad?",["La distancia entre dos ciudades se dice en kilómetros y el grosor de un cuaderno, en milímetros. Elegimos la unidad que da un número cómodo. Para sumar o comparar, las medidas deben estar en la misma unidad."]],
+  ["Los prefijos: palabras que multiplican",["Un prefijo es una partecita que va delante de la unidad. \"Kilo\" significa mil: 1 kilómetro = 1000 metros y 1 kilogramo = 1000 gramos.","\"Centi\" significa una centésima parte: 1 metro = 100 centímetros. \"Mili\" significa una milésima parte: 1 metro = 1000 milímetros y 1 litro = 1000 mililitros."]],
+  ["¿Multiplico o divido?",["De una unidad grande a una pequeña, multiplica: necesitas más pedacitos para cubrir lo mismo. 3 m = 3 × 100 = 300 cm.","De una unidad pequeña a una grande, divide. 4000 g = 4000 ÷ 1000 = 4 kg.","Truco para revisar: si la unidad se hizo más pequeña, el número debe hacerse más grande."]],
+  ["El tiempo es especial",["El tiempo no va de 10 en 10. Una hora tiene 60 minutos y un minuto tiene 60 segundos. Entonces, una hora tiene 60 × 60 = 3600 segundos.","Cuidado: 1,5 horas no es 1 hora y 5 minutos. Es una hora y media, o sea 90 minutos."]],
+  ["De km/h a m/s",["1 km/h significa 1000 metros en 3600 segundos. Para pasar de km/h a m/s, divide entre 3,6. Para volver, multiplica por 3,6."]]],
+ ejemplo:["Un minibús va a 72 km/h. ¿Cuántos metros avanza en cada segundo?",["72 km son 72 000 m, y 1 hora son 3600 s.","Divide: 72 000 ÷ 3600 = 20. Es lo mismo que 72 ÷ 3,6.","Avanza 20 m en cada segundo: 20 m/s."]],
+ palabras:[["Prefijo","partecita delante de la unidad que la multiplica o la divide."],["Kilo (k)","mil veces."],["Centi (c)","una centésima parte."],["Mili (m)","una milésima parte."]],
+ casa:"Busca tres envases en la cocina y anota lo que contienen, en gramos o en mililitros. Escribe cada cantidad también en kilogramos o en litros."},
+
+{id:"cifras",icono:"🎯",t:"Cifras significativas y redondeo",base:"oficial",
+ idea:"Las cifras de una medida cuentan qué tan fina fue la medición.",
+ alt:"En el número 0,0450 los dos primeros ceros no cuentan. Las cifras 4, 5 y el último 0 sí son significativas: son 3.",
+ partes:[
+  ["¿Qué es una cifra significativa?",["Con una regla marcada en milímetros puedes decir que una hoja mide 21,6 cm. No sería honesto decir 21,583742 cm: la regla no permite ver tanto.","Las cifras significativas son las que de verdad nos informa la medición. 21,6 tiene tres."]],
+  ["Cómo contarlas",["Los números del 1 al 9 siempre cuentan: 345 tiene 3.","Los ceros entre otras cifras cuentan: 507 tiene 3.","Los ceros del principio no cuentan, solo ocupan lugar: 0,08 tiene 1.","Los ceros del final cuentan si hay coma: 2,50 tiene 3. Ese último cero dice que se midió hasta ahí.","En un número como 1500, sin coma, no se sabe si los ceros se midieron. Por eso aquí no te lo preguntaremos."]],
+  ["Cómo redondear",["Redondear es escribir un número parecido con menos cifras. Decide hasta dónde quieres llegar y mira solo la cifra que sigue.","Si es 0, 1, 2, 3 o 4, deja igual la última cifra. Si es 5, 6, 7, 8 o 9, súmale 1.","Esta es la regla más usada en la escuela. Algunos libros usan otra cuando la cifra que sigue es justo un 5."]],
+  ["No redondees demasiado pronto",["En un problema con varios pasos, guarda todas las cifras hasta el final y redondea solo el resultado. Si redondeas en cada paso, el error se va acumulando."]]],
+ ejemplo:["Redondea 3,476 a dos cifras decimales.",["Quiero llegar hasta el 7: 3,47|6.","La cifra que sigue es 6. Como es 5 o más, sumo 1 al 7.","Resultado: 3,48."]],
+ palabras:[["Cifra","cada uno de los números del 0 al 9 que forman otro número."],["Cifra significativa","cifra que da información real de la medida."],["Redondear","escribir un número parecido con menos cifras."]],
+ casa:"Mide el largo de un cuaderno con una regla. Escribe solo las cifras que de verdad puedes ver. Compara con otra persona: ¿en qué cifra se diferencian?"},
+
+{id:"movimiento",icono:"🚌",t:"Movimiento y velocidad",base:"propuesta",
+ idea:"La velocidad dice cuánta distancia se recorre en cada unidad de tiempo.",
+ alt:"Un auto avanza 10 metros en cada segundo: está en 0 m, 10 m, 20 m y 30 m a los 0, 1, 2 y 3 segundos.",
+ partes:[
+  ["¿Qué significa moverse?",["Algo se mueve si cambia de lugar respecto a otra cosa que usamos como referencia. Si vas sentado en un bus, no te mueves respecto a tu asiento, pero sí respecto a la calle. Las dos cosas son verdad: depende del punto de referencia."]],
+  ["Trayectoria y distancia",["La trayectoria es el camino que sigue el objeto. Puede ser recta, como la de una piedra que cae, o curva, como la de una rueda de la fortuna.","La distancia recorrida es lo que mide ese camino. El desplazamiento va en línea recta desde el inicio hasta el final. Si das una vuelta completa a la cancha, recorriste distancia, pero tu desplazamiento es cero: volviste al mismo sitio."]],
+  ["Rapidez y velocidad",["La rapidez es la distancia recorrida dividida entre el tiempo: v = d ÷ t. En la vida diaria la llamamos velocidad, y aquí también usaremos esa palabra en los ejercicios.","En física, la velocidad completa también dice hacia dónde: \"20 m/s hacia el norte\"."]],
+  ["Tres preguntas, una sola idea",["Si buscas la velocidad: v = d ÷ t. Si buscas la distancia: d = v × t. Si buscas el tiempo: t = d ÷ v.","Antes de calcular, revisa las unidades. Con km y horas obtienes km/h; con metros y segundos obtienes m/s."]],
+  ["Cuando la velocidad cambia",["En el movimiento uniforme se recorre la misma distancia en cada segundo. Si la velocidad cambia, hay aceleración: el objeto va más rápido, frena o cambia de dirección."]]],
+ ejemplo:["Una cabina de teleférico recorre 600 m en 120 s. ¿Cuál es su velocidad promedio?",["Conozco la distancia (600 m) y el tiempo (120 s).","Divido: 600 ÷ 120 = 5.","Va a 5 m/s: avanza 5 metros en cada segundo. (Son números inventados para el ejemplo.)"]],
+ palabras:[["Referencia","lo que usamos para saber si algo se mueve."],["Trayectoria","el camino que sigue un objeto."],["Rapidez","distancia recorrida dividida entre el tiempo."],["Aceleración","cambio de la velocidad."]],
+ casa:"En un lugar sin tráfico, mide 10 pasos largos con una cinta métrica. Pide a alguien que tome el tiempo mientras caminas esa distancia. Divide los metros entre los segundos: esa es tu rapidez."},
+
+{id:"fuerzas",icono:"💪",t:"Fuerzas, masa y peso",base:"propuesta",
+ idea:"Una fuerza es un empujón o un jalón. Puede cambiar el movimiento o la forma de las cosas.",
+ alt:"A una caja la jalan con 30 newtons hacia la derecha y con 10 newtons hacia la izquierda. La fuerza total es de 20 newtons a la derecha.",
+ partes:[
+  ["¿Qué hace una fuerza?",["Cuando pateas una pelota, la pones en movimiento. Cuando la atajas, la frenas. Cuando aprietas plastilina, la deformas. En los tres casos hay una fuerza.","Las fuerzas se miden en newtons (N). Para sostener una manzana de 100 gramos haces una fuerza de casi 1 N."]],
+  ["Varias fuerzas a la vez",["Si dos fuerzas van hacia el mismo lado, se suman. Si van en sentidos contrarios, se restan y gana la mayor. El resultado se llama fuerza neta o total.","Si la fuerza neta es cero, las fuerzas están equilibradas y el movimiento no cambia: lo quieto sigue quieto, y lo que se mueve sigue igual, en línea recta y con la misma velocidad."]],
+  ["Masa no es lo mismo que peso",["La masa dice cuánta materia tiene un objeto. Se mide en kilogramos y es la misma en la Tierra o en la Luna.","El peso es la fuerza con que la gravedad atrae esa masa. Se mide en newtons y cambia según el lugar. Peso = masa × gravedad.","En la Tierra la gravedad es de unos 9,8 N por cada kilogramo. Aquí usamos 10 para calcular más fácil. En la calle decimos \"peso 40 kilos\", pero en física esa es la masa."]],
+  ["La fuerza y la aceleración",["Con la misma fuerza, un carrito vacío gana velocidad más rápido que uno lleno. Para acelerar más masa hace falta más fuerza: fuerza = masa × aceleración. Es la segunda ley de Newton."]],
+  ["El roce o fricción",["Cuando dos superficies se tocan y se deslizan, aparece una fuerza que se opone: la fricción. Frena una pelota en el pasto, pero también ayuda: sin ella no podrías caminar, porque el pie resbalaría."]]],
+ ejemplo:["Una mochila tiene 4 kg de masa. ¿Cuánto pesa en la Tierra? Usa 10 N por kilogramo.",["Peso = masa × gravedad.","4 × 10 = 40.","Pesa unos 40 N. Su masa sigue siendo 4 kg."]],
+ palabras:[["Fuerza","empujón o jalón; se mide en newtons (N)."],["Fuerza neta","el resultado de juntar todas las fuerzas."],["Masa","cantidad de materia; se mide en kg."],["Peso","fuerza de la gravedad sobre una masa; se mide en N."],["Fricción","fuerza que se opone al deslizamiento."]],
+ casa:"Empuja suavemente un libro sobre una mesa lisa y después sobre una toalla, tratando de hacer la misma fuerza. ¿Dónde llega más lejos? ¿Qué te dice eso de la fricción?"},
+
+{id:"energia",icono:"⚡",t:"Energía y sus cambios",base:"oficial",
+ idea:"La energía no se crea ni desaparece: pasa de un objeto a otro o cambia de forma.",
+ alt:"Una pelota en lo alto de una rampa tiene energía potencial. Al bajar, esa energía se convierte en energía cinética, la del movimiento.",
+ partes:[
+  ["¿Qué es la energía?",["La energía es la capacidad de producir cambios: mover, calentar, iluminar o hacer sonar algo. No se puede tocar, pero sí vemos lo que hace. Se mide en julios (J)."]],
+  ["Formas de energía",["Mecánica: la del movimiento y la posición. Tiene dos partes: la cinética (de lo que se mueve) y la potencial (la que está guardada por la altura, por ejemplo).","Eléctrica: la que usan el foco y la radio. Química: la guardada en la comida, las pilas y la gasolina. Radiante: la que llega con la luz del Sol. Térmica: la que tiene que ver con la temperatura de las cosas. Nuclear: la guardada en el centro de los átomos, que son las piezas pequeñísimas que forman la materia."]],
+  ["La energía se transforma",["Un foco convierte energía eléctrica en luz y también en calor. Tu cuerpo convierte la energía química de la comida en movimiento y calor. Una represa convierte la energía del agua que cae en energía eléctrica.","Si sumas toda la energía antes y después, el total es el mismo. Es la ley de conservación de la energía. Cuando decimos \"se gastó la energía\", en realidad pasó a una forma que ya no aprovechamos, casi siempre calor."]],
+  ["Energía por altura",["Cuanto más alto y con más masa, más energía potencial: Ep = masa × gravedad × altura. Usando 10 para la gravedad, el resultado sale en julios."]],
+  ["Trabajo",["En física, hay trabajo cuando una fuerza mueve algo en su dirección: trabajo = fuerza × distancia. Si empujas una pared y no se mueve, te cansas, pero no haces trabajo sobre la pared."]],
+  ["Fuentes de energía",["Las renovables se reponen solas en poco tiempo: el Sol, el viento y el agua de los ríos. Las no renovables se acaban, porque tardan millones de años en formarse: el gas natural, el petróleo y el carbón."]]],
+ ejemplo:["Subes un balde de 5 kg a 2 m de altura. ¿Cuánta energía potencial gana?",["Ep = masa × gravedad × altura.","5 × 10 × 2 = 100.","Gana 100 J. Esa energía salió de tus músculos."]],
+ palabras:[["Energía cinética","la que tiene algo por moverse."],["Energía potencial","la que está guardada, por ejemplo por la altura."],["Julio (J)","unidad de energía y de trabajo."],["Renovable","que se repone en poco tiempo."]],
+ casa:"Frota tus manos con rapidez durante 10 segundos. ¿Qué sientes? Escribe la cadena: energía química (comida) → movimiento → ..."},
+
+{id:"calor",icono:"🌡️",t:"Calor y temperatura",base:"oficial",
+ idea:"La temperatura dice qué tan caliente está algo. El calor es la energía que pasa de lo más caliente a lo más frío.",
+ alt:"Termómetro con tres marcas: el agua se congela a 0 grados Celsius, el cuerpo humano está cerca de 37 y el agua hierve a 100 al nivel del mar.",
+ partes:[
+  ["No son lo mismo",["Todo está hecho de partículas muy pequeñas que se mueven sin parar. La temperatura nos dice qué tan agitadas están, en promedio.","El calor es energía en camino: pasa del objeto más caliente al más frío, hasta que los dos quedan a la misma temperatura. A eso se le llama equilibrio térmico.","El frío no \"entra\" por la ventana: es el calor de la habitación el que sale."]],
+  ["Tres escalas",["Celsius (°C) es la que usamos en Bolivia: el agua se congela a 0 °C y, al nivel del mar, hierve a 100 °C.","Kelvin (K) es la del Sistema Internacional. Empieza en la temperatura más baja posible. Para pasar de °C a K se suma 273 (el valor exacto es 273,15).","Fahrenheit (°F) se usa en Estados Unidos: °F = °C × 1,8 + 32."]],
+  ["Cómo viaja el calor",["Conducción: por contacto. Una cuchara de metal se calienta dentro de la sopa. Los metales conducen bien; la madera y la lana, mal. Por eso las llamamos aislantes.","Convección: en líquidos y gases. El agua caliente del fondo de la olla sube y la más fría baja.","Radiación: con ondas, sin necesidad de tocar nada. Así llega hasta aquí la energía del Sol."]],
+  ["Cambios de estado",["Con calor, el hielo se derrite (fusión) y el agua se vuelve vapor (vaporización). Al enfriarse, el vapor vuelve a ser líquido (condensación) y el agua se congela (solidificación).","En la altura hay menos presión del aire y el agua hierve a menos de 100 °C. En la ciudad de La Paz hierve cerca de los 88 °C, y por eso algunos alimentos tardan más en cocerse."]]],
+ ejemplo:["El día está a 20 °C. ¿Cuánto es en kelvin y en Fahrenheit?",["Kelvin: 20 + 273 = 293 K.","Fahrenheit: 20 × 1,8 = 36, y 36 + 32 = 68 °F.","20 °C, 293 K y 68 °F son la misma temperatura."]],
+ palabras:[["Temperatura","qué tan caliente está algo."],["Calor","energía que pasa de lo caliente a lo frío."],["Aislante térmico","material que deja pasar poco calor."],["Fusión","paso de sólido a líquido."]],
+ casa:"Toca con la mano una mesa de madera y una cuchara de metal que lleven horas en la misma habitación. Están a la misma temperatura, pero el metal se siente más frío. ¿Por qué? Pista: conduce mejor el calor de tu mano."},
+
+{id:"electricidad",icono:"🔋",t:"Electricidad e imanes",base:"oficial",
+ idea:"La corriente eléctrica es el movimiento ordenado de cargas. Solo circula si el camino está cerrado.",
+ alt:"Circuito cerrado: una pila, cables, un interruptor cerrado y un foco encendido.",
+ partes:[
+  ["Cargas eléctricas",["La materia tiene cargas positivas y negativas. Las cargas iguales se rechazan y las distintas se atraen. Si frotas un globo con lana, pasan cargas de uno a otro y el globo atrae papelitos: es electricidad estática."]],
+  ["El circuito",["Un circuito es un camino cerrado para la corriente. Necesita una fuente (la pila), cables y algo que use la energía (un foco). El interruptor abre o cierra el camino.","Si el circuito está abierto, el foco no prende: la corriente no puede dar la vuelta."]],
+  ["Tres magnitudes",["Voltaje: el \"empuje\" que da la pila. Se mide en voltios (V). Corriente: cuánta carga pasa en cada segundo. Se mide en amperios (A). Resistencia: cuánto se opone el material. Se mide en ohmios (Ω).","La ley de Ohm las une: voltaje = corriente × resistencia. También: corriente = voltaje ÷ resistencia.","Puedes imaginar agua en una manguera: el voltaje sería la presión; la corriente, el agua que pasa; y la resistencia, lo angosta que es la manguera."]],
+  ["Conductores y aislantes",["Los metales, como el cobre, dejan pasar bien la corriente: son conductores. El plástico, la goma y el vidrio casi no la dejan pasar: son aislantes. Por eso los cables son de cobre por dentro y de plástico por fuera."]],
+  ["Imanes",["Un imán tiene dos polos: norte y sur. Polos iguales se rechazan; polos distintos se atraen. Atrae hierro y acero, pero no atrae madera, plástico ni aluminio.","La Tierra se comporta como un imán enorme, y por eso funciona la brújula. Además, una corriente eléctrica crea magnetismo: así funcionan los motores."]],
+  ["⚠️ Seguridad",["La electricidad de los enchufes puede matar. No metas objetos en un enchufe, no toques aparatos eléctricos con las manos mojadas y no abras aparatos. Los experimentos se hacen solo con pilas pequeñas y con un adulto. Nunca unas directamente los dos extremos de una pila: se calienta y puede quemar."]]],
+ ejemplo:["Una pila de 9 V se conecta a una resistencia de 3 Ω. ¿Qué corriente pasa?",["Corriente = voltaje ÷ resistencia.","9 ÷ 3 = 3.","Pasan 3 A."]],
+ palabras:[["Circuito","camino cerrado por donde pasa la corriente."],["Voltio (V)","unidad de voltaje."],["Amperio (A)","unidad de corriente."],["Ohmio (Ω)","unidad de resistencia."],["Polo","cada extremo de un imán."]],
+ casa:"Con un imán de refrigerador, prueba 10 objetos de la casa y haz dos listas: los atrae o no los atrae. No lo acerques a tarjetas, celulares ni marcapasos, y no dejes imanes pequeños al alcance de niños: tragarlos es muy peligroso."}
+];
