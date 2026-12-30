@@ -55,6 +55,7 @@ summary:focus-visible,a:focus-visible{outline:3px solid #12304a;outline-offset:2
 @media print{body{background:#fff;padding:0}.panel{display:none}#vista{overflow:visible}.hoja{margin:0;box-shadow:none;min-height:0;break-after:page}.hoja:last-child{break-after:auto}}
 /* Alto para tocarlo con el dedo */
 a[href="/"]{display:inline-block;padding:12px 0}
+.barra-curso{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.barra-curso a{display:inline-block;padding:12px 0}
 </style>
 <style id="papelcss"></style>
 </head>
@@ -89,7 +90,7 @@ function menu(){
  $("vista").replaceChildren();enMenu=true;
  const toca=Cuenta.pendientes(k=>BANCO.has(k)),mezcla=Cuenta.record("mezclado");
  $("app").replaceChildren(
-  el("p",{},el("a",{href:"/",textContent:"← Todos los cursos"})),
+  el("p",{className:"barra-curso"},el("a",{href:"/",textContent:"← Todos los cursos"}),el("a",{href:"manual.html",textContent:"📘 Manual"})),
   el("h1",{textContent:"🔭 Curso de Física"}),
   p(Cuenta.texto(),"tip"),
   p("Son temas para 1.º de secundaria, y algunos de cursos más altos en versión sencilla. Todo se explica desde cero. Si estás en primaria, también es para ti: empieza por la lección 1."),
